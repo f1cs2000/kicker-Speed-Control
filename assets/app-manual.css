@@ -7,6 +7,7 @@
 }
 .manual-hero h1 { max-width: none; font-size: clamp(2.8rem, 6vw, 5rem); }
 .manual-hero .lead { margin-bottom: 1.35rem; }
+.manual-actions-links { margin-top: 0; }
 .manual-figure { max-width: 23rem; margin: 0; }
 .manual-device {
   padding: clamp(0.8rem, 2.5vw, 1.15rem);
@@ -100,13 +101,63 @@
   .manual-controls dd { padding: 0 0 0.6rem; border-top: 0; }
 }
 @media print {
-  .site-header, .site-footer, .manual-toc, .manual-hero .button { display: none; }
-  .manual-hero { background: none; color: #111; }
-  .manual-hero .lead { color: #333; }
-  .manual-hero-inner { grid-template-columns: minmax(0, 1fr); padding-block: 0.6rem; }
-  .manual-figure { display: none; }
-  .manual-layout { display: block; width: 100%; padding-block: 0.45rem; }
-  .manual-content section { border: 0; padding: 0.65rem 0; }
+  @page {
+    size: letter;
+    margin: 17mm 16mm 18mm;
+
+    @top-left {
+      content: "KICKER SPEED CONTROL";
+      color: #006978;
+      font: 700 9pt "Segoe UI", sans-serif;
+      letter-spacing: 0.08em;
+    }
+
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      color: #4a6276;
+      font: 9pt "Segoe UI", sans-serif;
+    }
+  }
+
+  body { background: #fff; font-size: 11pt; line-height: 1.45; }
+  .skip-link, .site-header, .site-footer, .manual-toc, .manual-actions-links { display: none; }
+  .manual-hero { background: none; color: var(--navy); }
+  .manual-hero-inner {
+    grid-template-columns: minmax(0, 1fr) 70mm;
+    gap: 7mm;
+    border-bottom: 1px solid var(--line);
+    padding-block: 3mm 6mm;
+  }
+  .manual-hero h1 { font-size: 28pt; text-wrap: balance; }
+  .manual-hero .lead { margin: 0; color: var(--muted); font-size: 11.5pt; }
+  .manual-device {
+    padding: 3mm;
+    background: var(--paper);
+    color: var(--navy);
+    border-color: var(--line);
+    border-radius: 3mm;
+    box-shadow: none;
+  }
+  .manual-angle { font-size: 22pt; }
+  .manual-angle-limit, .manual-angle-label, .manual-go, .manual-figure figcaption { color: var(--muted); }
+  .manual-angle-label { margin-bottom: 2mm; }
+  .manual-panel { font-size: 8.5pt; gap: 1.2mm; }
+  .manual-key-row { grid-template-columns: 12mm minmax(0, 1fr) 12mm; }
+  .manual-key, .manual-go { padding: 1mm; }
+  .manual-key { background: #dcecf0; color: var(--navy); }
+  .manual-key-rpm { background: #bce7eb; }
+  .manual-figure figcaption { margin-top: 1.5mm; font-size: 8.5pt; }
+  .manual-hero-inner, .manual-layout { width: 100%; }
+  .manual-layout { display: block; padding: 0; }
+  .manual-content { display: block; }
+  .manual-content section { border: 0; padding: 6mm 0 0; }
+  .manual-content h2 { font-size: 19pt; }
+  .manual-content h3 { font-size: 12.5pt; }
   .manual-content h2, .manual-content h3 { break-after: avoid; }
-  .manual-steps li, .manual-presets tr, .manual-setting .notice { break-inside: avoid; }
+  #gobyte, #setup { break-before: page; }
+  .manual-steps li, .manual-controls, .manual-gobyte, .manual-setting .notice { break-inside: avoid; }
+  .manual-controls { grid-template-columns: 33mm minmax(0, 1fr); }
+  .manual-controls dt, .manual-controls dd { padding: 2mm; border-top: 1px solid var(--line); }
+  .manual-gobyte { grid-template-columns: minmax(0, 1fr) 72mm; }
+  .manual-lcd img { max-width: none; }
 }
