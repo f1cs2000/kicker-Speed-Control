@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Illustrated manual for the KSC V35 controller. Adjust kicker throttle, use GoByte and MAX RPM, and configure the servo from the control box.">
+  <title>KSC Controller Manual | Kicker Speed Control</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/app-manual.css">
+  <link rel="stylesheet" href="../assets/controller-manual.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">KSC</span>
+        <span class="brand-name">Kicker Speed Control</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="presentation.html">Operation</a>
+        <a href="installation.html">Installation</a>
+        <a href="safety.html">Safety</a>
+        <a href="app-manual.html">App manual</a>
+        <a href="controller-manual.html" aria-current="page">Controller manual</a>
+        <a class="language" href="../fr/controller-manual.html" hreflang="fr" lang="fr">Français</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="controller-manual">
+    <section class="hero manual-hero" aria-labelledby="manual-title">
+      <div class="wrap manual-hero-inner">
+        <div>
+          <h1 id="manual-title">KSC Controller Manual</h1>
+          <p class="lead">Adjust the kicker throttle, use GoByte and MAX RPM, and change servo settings directly on the KSC V35 control box.</p>
+          <div class="actions manual-actions-links">
+            <a class="button" href="#controls">View the controls</a>
+            <a class="button button-secondary" href="../assets/manuals/ksc-controller-manual-en.pdf" download>Download manual (PDF)</a>
+          </div>
+        </div>
+        <figure class="manual-figure controller-hero-screen">
+          <img src="../assets/image/lcd-v35-normal.png" width="320" height="256" alt="Normal screen showing a commanded angle of 45.5 degrees, a limit of 90 degrees, and a half-full bar">
+          <figcaption>Normal screen on the KSC V35 controller</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap manual-layout">
+      <nav class="manual-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#startup">Start the KSC</a></li>
+          <li><a href="#controls">Knob controls</a></li>
+          <li><a href="#gobyte">Use GoByte</a></li>
+          <li><a href="#max-rpm">Use MAX RPM</a></li>
+          <li><a href="#settings">Set up the servo</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </nav>
+
+      <div class="manual-content">
+        <section id="startup" aria-labelledby="startup-title">
+          <h2 id="startup-title">Start the KSC</h2>
+          <p>When powered on, the KSC sets the servo to idle and displays the logo. Wait <strong>4 seconds</strong>, then use the control knob.</p>
+          <ul class="controller-list">
+            <li><strong>Turn the knob</strong> to open the normal screen and adjust the angle.</li>
+            <li><strong>Press the knob briefly</strong> to view the servo direction (<strong>CW</strong> or <strong>CCW</strong>), maximum angle, serial number, Bluetooth address, and firmware version. Press <strong>Retour / Back</strong> to return to the logo, then turn the knob to use the KSC.</li>
+          </ul>
+          <div class="controller-screens">
+            <figure class="controller-screen">
+              <div class="controller-screen-crop" style="--lcd-x: 200; --lcd-y: 158">
+                <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="KSC logo between navy bands that read Bonne Peche, Good Fishing, and Par/By MF" loading="lazy">
+              </div>
+              <figcaption>Startup logo</figcaption>
+            </figure>
+            <figure class="controller-screen">
+              <div class="controller-screen-crop" style="--lcd-x: 540; --lcd-y: 158">
+                <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="Information screen showing Mode CCW, Max 90, a serial number, an example Bluetooth address, version V35, and Retour / Back" loading="lazy">
+              </div>
+              <figcaption>Controller information</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="controls" aria-labelledby="controls-title">
+          <h2 id="controls-title">Knob controls</h2>
+          <p>On the normal screen, <strong>45.5 deg</strong> is the commanded servo angle and <strong>Max 90</strong> means the limit is set to 90°. The bar fills as the angle approaches that limit. Use the tachometer to check actual engine RPM.</p>
+          <dl class="manual-controls">
+            <dt>Turn</dt>
+            <dd>Turn clockwise to increase the angle (<strong>+</strong>) or counterclockwise to decrease it (<strong>−</strong>). The normal step is 0.5°.</dd>
+            <dt>Short press</dt>
+            <dd>Gradually returns the servo to <strong>0°</strong>, the idle position set during installation. In a menu, a short press confirms the highlighted item. During GoByte, it exits the mode and restores the starting angle.</dd>
+            <dt>Hold for 1 s</dt>
+            <dd>Opens the <a href="#gobyte">GoByte menu</a>. Release the knob when the menu appears.</dd>
+            <dt>Quick turns, then hold</dt>
+            <dd>Activates <a href="#max-rpm">MAX RPM</a> while the knob is held down.</dd>
+            <dt>Hold for 20 s</dt>
+            <dd>Opens the <a href="#settings">maximum angle and servo direction settings</a>.</dd>
+          </dl>
+        </section>
+
+        <section id="gobyte" aria-labelledby="gobyte-title">
+          <h2 id="gobyte-title">Use GoByte</h2>
+          <p>GoByte briefly changes your trolling speed to try to get a reaction from a fish following the lure.</p>
+          <ol class="manual-steps">
+            <li><strong>Set your usual trolling speed.</strong> GoByte uses the current servo angle as its starting point.</li>
+            <li><strong>Hold the knob for 1 second, then release it.</strong> The menu opens with <strong>Sortir/Exit GoByte</strong> selected. Press the knob on this option if you opened the menu by mistake.</li>
+            <li><strong>Turn to choose a preset, then press to start.</strong> The cyan highlight marks your selection. The arrows show where you can scroll to see more choices. A positive preset increases the angle and a negative one decreases it, within the configured travel limits.</li>
+            <li><strong>Press once to exit.</strong> The KSC restores the starting angle and returns to the normal screen.</li>
+          </ol>
+          <table class="manual-presets controller-presets">
+            <caption>GoByte presets</caption>
+            <thead><tr><th scope="col">Servo angle change</th><th scope="col">Repeat interval</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">+5° or −5°</th><td>2, 4 or 6 min</td></tr>
+              <tr><th scope="row">+10° or −10°</th><td>4 min</td></tr>
+            </tbody>
+          </table>
+          <p>The first change starts immediately and lasts <strong>10 seconds</strong>. The servo then returns to its starting angle until the next change. <strong>Next</strong> is the countdown, <strong>Step</strong> is the change in degrees, and <strong>Interval</strong> is the time between changes.</p>
+          <div class="controller-screens controller-screens-three">
+            <figure class="controller-screen">
+              <div class="controller-screen-crop" style="--lcd-x: 30; --lcd-y: 456">
+                <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="Top of the GoByte menu with Sortir/Exit GoByte highlighted and three options for a 5-degree increase" loading="lazy">
+              </div>
+              <figcaption>Top of the GoByte menu</figcaption>
+            </figure>
+            <figure class="controller-screen">
+              <div class="controller-screen-crop" style="--lcd-x: 710; --lcd-y: 456">
+                <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="Bottom of the GoByte menu, with decrease presets and minus 10 degrees every 4 minutes highlighted" loading="lazy">
+              </div>
+              <figcaption>More options when you scroll</figcaption>
+            </figure>
+            <figure class="controller-screen">
+              <div class="controller-screen-crop" style="--lcd-x: 1050; --lcd-y: 456">
+                <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="GoByte active with a countdown of 240 seconds, a step of 10 degrees, and an interval of 4 minutes" loading="lazy">
+              </div>
+              <figcaption>GoByte countdown</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="max-rpm" aria-labelledby="max-rpm-title">
+          <h2 id="max-rpm-title">Use MAX RPM</h2>
+          <p>MAX RPM temporarily commands the configured maximum angle, for example when you need to speed up to steer around an obstacle.</p>
+          <ol class="manual-steps">
+            <li>From the normal screen, turn the knob <strong>at least 3 detents in the same direction within 0.5 seconds</strong>.</li>
+            <li>Within <strong>0.5 seconds</strong> of the last detent, press and hold the knob. The servo moves gradually toward the limit.</li>
+            <li><strong>Release the knob when you want to return to the previous setting.</strong> The servo starts returning immediately, even if it is still moving toward the limit.</li>
+          </ol>
+          <p class="manual-note">If the angle was <strong>25°</strong> before the quick turns, the servo returns to <strong>25°</strong> when you release the knob. The screen updates once the movement finishes.</p>
+        </section>
+
+        <section id="settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">Set up the servo</h2>
+          <p>From the normal screen, hold the knob for <strong>20 seconds</strong>. Keep holding when the GoByte menu appears. Release it at <strong>Reglages / Settings</strong>, then turn to select and press to confirm. <strong>Retour / Back</strong> takes you to the previous screen, or back to the normal screen from the main settings menu.</p>
+          <figure class="controller-screen controller-screen-single">
+            <div class="controller-screen-crop" style="--lcd-x: 30; --lcd-y: 754">
+              <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="Settings menu showing Retour / Back, Angle max / Max angle, and Sens / Direction" loading="lazy">
+            </div>
+            <figcaption>Settings menu</figcaption>
+          </figure>
+
+          <div class="manual-setting" id="max-angle">
+            <h3>Set the maximum angle</h3>
+            <ol class="manual-steps">
+              <li><strong>Stop the engine.</strong> In the settings menu, select <strong>Angle max / Max angle</strong>.</li>
+              <li>Choose a limit from <strong>30° to 100°</strong>, in 10° steps. Choose a value that suits your linkage travel and avoids forcing the throttle lever.</li>
+              <li>Check the displayed value, select <strong>Confirmer / Confirm</strong>, then press the knob. The KSC saves the limit and restarts. Check the servo travel with the engine stopped before continuing.</li>
+            </ol>
+            <div class="controller-screens">
+              <figure class="controller-screen">
+                <div class="controller-screen-crop" style="--lcd-x: 370; --lcd-y: 754">
+                  <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="List of maximum angles from 30 to 100 degrees with Retour / Back at the top" loading="lazy">
+                </div>
+                <figcaption>Choose the maximum angle</figcaption>
+              </figure>
+              <figure class="controller-screen">
+                <div class="controller-screen-crop" style="--lcd-x: 710; --lcd-y: 754">
+                  <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="Confirmation screen with the selected angle, a restart warning, Retour / Back, and Confirmer / Confirm" loading="lazy">
+                </div>
+                <figcaption>Review the value and confirm</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="manual-setting" id="direction">
+            <h3>Change the servo rotation direction</h3>
+            <p class="notice"><strong>Stop the engine and disconnect the linkage from the carburetor.</strong> The servo arm must move freely through its full travel. Reversing direction with the linkage attached can seriously damage the servo or throttle linkage.</p>
+            <ol class="manual-steps">
+              <li>Choose <strong>Sens / Direction</strong>, then <strong>English</strong> or <strong lang="fr">Français</strong> to read the warning in that language.</li>
+              <li>Check the proposed direction at the top of the screen (<strong>CW</strong> for clockwise, <strong>CCW</strong> for counterclockwise). Turn to select <strong>OK: 2 clicks / 1 s</strong>, then <strong>press twice within one second</strong> on that same screen.</li>
+              <li>The KSC saves the direction and restarts. Check the servo direction and full travel with the linkage still disconnected, then follow the <a href="installation.html">installation guide</a> to reconnect it.</li>
+            </ol>
+            <div class="controller-screens">
+              <figure class="controller-screen">
+                <div class="controller-screen-crop" style="--lcd-x: 1050; --lcd-y: 754">
+                  <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="Language selection screen with Retour / Back, Français, and English" loading="lazy">
+                </div>
+                <figcaption>Choose the warning language</figcaption>
+              </figure>
+              <figure class="controller-screen">
+                <div class="controller-screen-crop" style="--lcd-x: 710; --lcd-y: 1052">
+                  <img src="../assets/image/lcd-v35-planche.png" width="1400" height="1353" alt="English warning screen showing a change from CCW to CW, Back, and OK: 2 clicks / 1 s" loading="lazy">
+                </div>
+                <figcaption>Warning and confirmation</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+          <h2 id="troubleshooting-title">Troubleshooting</h2>
+          <dl class="manual-faq">
+            <dt>The logo stays on the screen</dt>
+            <dd>The logo stays visible after the first 4 seconds. Turn the knob to open the normal screen. If you are on the information screen, press <strong>Retour / Back</strong> first.</dd>
+            <dt>Turning the knob scrolls through options</dt>
+            <dd>Select <strong>Sortir/Exit GoByte</strong> or <strong>Retour / Back</strong>, depending on the menu on screen. If the GoByte countdown is running, press once to exit the mode.</dd>
+            <dt>The GoByte menu opens when you try to use MAX RPM</dt>
+            <dd>Release the knob, then press on <strong>Sortir/Exit GoByte</strong>. Turn through the detents quickly in one direction and press and hold the knob right after the last detent.</dd>
+          </dl>
+          <p class="controller-related"><a href="app-manual.html">Read the Android app manual</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Kicker Speed Control</p>
+      <p><a href="index.html">Back to the KSC website</a></p>
+    </div>
+  </footer>
+</body>
+</html>

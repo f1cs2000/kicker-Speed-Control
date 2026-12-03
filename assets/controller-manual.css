@@ -38,6 +38,37 @@
 .controller-presets { max-width: 30rem; margin-bottom: 1rem; }
 .controller-related { margin: 1rem 0 0; }
 
-@media (max-width: 38rem) {
+@media screen and (max-width: 38rem) {
   .controller-screens, .controller-screens-three { grid-template-columns: minmax(0, 20rem); }
+}
+
+@media print {
+  .controller-manual { font-size: 11pt; line-height: 1.4; }
+  .controller-manual .manual-hero-inner {
+    grid-template-columns: minmax(0, 1fr) 48mm;
+    padding-block: 0 4mm;
+  }
+  .controller-manual p, .controller-manual ol, .controller-manual ul { margin-bottom: 2.5mm; }
+  .controller-manual .manual-content section { padding-top: 3.5mm; }
+  .controller-manual .manual-content h2 { margin-bottom: 2mm; }
+  .controller-manual .manual-controls dt, .controller-manual .manual-controls dd { padding: 1.2mm 2mm; }
+  .controller-manual .manual-steps li + li, .controller-list li + li { margin-top: 1.5mm; }
+  .controller-screens {
+    grid-template-columns: repeat(2, minmax(0, 54mm));
+    gap: 4mm;
+    margin-top: 2.5mm;
+    break-inside: avoid;
+  }
+  .controller-screens-three { grid-template-columns: repeat(3, minmax(0, 50mm)); }
+  .controller-manual :is(#demarrage, #startup) .controller-screens { grid-template-columns: repeat(2, minmax(0, 50mm)); }
+  .controller-screen { break-inside: avoid; }
+  .controller-screen-crop, .controller-hero-screen img { border-radius: 2mm; }
+  .controller-screen figcaption { margin-top: 1mm; font-size: 9pt; }
+  .controller-screen-single { max-width: 54mm; }
+  .controller-presets { max-width: 120mm; margin-bottom: 2.5mm; }
+  .controller-presets th, .controller-presets td { padding: 1.25mm 2mm; }
+  .controller-manual .manual-note { padding-block: 1.5mm; break-inside: avoid; }
+  .controller-manual :is(#reglages, #settings, #sens, #direction) { break-before: page; }
+  .controller-manual :is(#sens, #direction) { margin-top: 0; padding-top: 3.5mm; border-top: 0; }
+  .controller-manual :is(#sens, #direction) h3 { font-size: 19pt; }
 }
