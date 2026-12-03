@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jumelez l’application Android au boîtier KSC V35, réglez les gaz, utilisez GoByte et configurez le servo.">
+  <title>Manuel de l’application KSC | Kicker Speed Control</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/app-manual.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">KSC</span>
+        <span class="brand-name">Kicker Speed Control</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="presentation.html">Utilisation</a>
+        <a href="installation.html">Installation</a>
+        <a href="securite.html">Sécurité</a>
+        <a href="app-manual.html" aria-current="page">Manuel de l’application</a>
+        <a class="language" href="../en/app-manual.html" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero manual-hero" aria-labelledby="manual-title">
+      <div class="wrap manual-hero-inner">
+        <div>
+          <h1 id="manual-title">Manuel de l’application KSC</h1>
+          <p class="lead">Connectez votre téléphone ou votre tablette Android au KSC V35 pour régler finement les gaz du moteur auxiliaire et utiliser GoByte.</p>
+          <a class="button" href="#connect">Connecter l’application</a>
+        </div>
+
+        <figure class="manual-figure">
+          <div class="manual-device" aria-hidden="true">
+            <div class="manual-angle">
+              <span>45.5</span><span class="manual-angle-limit">/ 90</span>
+            </div>
+            <div class="manual-angle-label">Angle / maxAngle</div>
+            <div class="manual-panel" lang="en">
+              <div class="manual-key-row">
+                <span class="manual-key">−0.5°</span><span>Fine Tune Speed</span><span class="manual-key">+0.5°</span>
+              </div>
+              <div class="manual-key-row">
+                <span class="manual-key">−5°</span><span>Tune Speed</span><span class="manual-key">+5°</span>
+              </div>
+              <div class="manual-actions">
+                <span class="manual-key manual-key-rpm">MAX RPM</span><span class="manual-key">IDLE</span>
+              </div>
+              <span class="manual-go">Select GoByte Mode</span>
+            </div>
+          </div>
+          <figcaption>Schéma des commandes principales de l’application</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap manual-layout">
+      <nav class="manual-toc" aria-label="Sur cette page">
+        <p>Sur cette page</p>
+        <ul>
+          <li><a href="#connect">Connecter l’application</a></li>
+          <li><a href="#controls">Commandes principales</a></li>
+          <li><a href="#gobyte">Utiliser GoByte</a></li>
+          <li><a href="#setup">Configurer le servo</a></li>
+          <li><a href="#troubleshooting">Dépannage</a></li>
+        </ul>
+      </nav>
+
+      <div class="manual-content">
+        <section id="connect" aria-labelledby="connect-title">
+          <h2 id="connect-title">Connecter l’application</h2>
+          <ol class="manual-steps">
+            <li><strong>Jumelez le boîtier dans les paramètres Android.</strong> Allumez le KSC, activez le Bluetooth et jumelez l’appareil dont le numéro de série correspond à celui de votre boîtier.</li>
+            <li><strong>Connectez-vous dans l’application KSC.</strong> Ouvrez l’application, appuyez sur <strong lang="en">Select Bluetooth</strong> et choisissez le boîtier jumelé. Si plusieurs boîtiers s’affichent, vérifiez le numéro de série avant de faire votre choix.</li>
+            <li><strong>Vérifiez l’écran principal.</strong> L’application y revient après la sélection. Le bandeau rouge <strong lang="en">Not Connected</strong> disparaît une fois la connexion établie.</li>
+          </ol>
+        </section>
+
+        <section id="controls" aria-labelledby="controls-title">
+          <h2 id="controls-title">Commandes principales</h2>
+          <p>Si l’écran affiche <strong>45.5 / 90</strong>, le servo reçoit une consigne de <strong>45,5°</strong> et sa limite est réglée à <strong>90°</strong>. Les deux valeurs sont en degrés. Consultez les instruments du bateau pour connaître sa vitesse et le régime du moteur.</p>
+
+          <dl class="manual-controls">
+            <dt lang="en">Fine Tune Speed</dt>
+            <dd>Appuyez sur <strong>−0.5</strong> ou <strong>+0.5</strong> pour régler l’angle par pas de 0,5°. Avec la V35, le premier pas après un changement de sens commande 1° pour compenser le jeu des engrenages.</dd>
+            <dt lang="en">Tune Speed</dt>
+            <dd>Appuyez sur <strong>−5</strong> ou <strong>+5</strong> pour changer l’angle de 5°. La commande respecte la plage de déplacement configurée.</dd>
+            <dt lang="en">MAX RPM</dt>
+            <dd>Maintenez le bouton pour que le servo se dirige vers l’angle maximal configuré. Relâchez-le à tout moment pour amorcer le retour au réglage précédent. Dans certaines versions de l’application, le bouton s’appelle <strong lang="en">MAX SPEED</strong>.</dd>
+            <dt lang="en">IDLE</dt>
+            <dd>Appuyez pour ramener le servo à <strong>0°</strong>, la position de ralenti réglée lors de l’installation.</dd>
+          </dl>
+        </section>
+
+        <section id="gobyte" aria-labelledby="gobyte-title">
+          <h2 id="gobyte-title">Utiliser GoByte</h2>
+          <p>GoByte fait varier brièvement la vitesse de traîne pour tenter de faire réagir un poisson qui suit l’appât.</p>
+
+          <ol class="manual-steps">
+            <li><strong>Réglez votre vitesse de traîne habituelle.</strong> GoByte prend comme point de départ l’angle du servo au moment de l’activation.</li>
+            <li><strong>Appuyez sur <span lang="en">Select GoByte Mode</span>.</strong> Choisissez une hausse ou une baisse de l’angle, l’amplitude du changement et l’intervalle de répétition. Le premier changement commence aussitôt et dure 10 secondes. Le servo revient ensuite à son angle de départ jusqu’au prochain changement.</li>
+            <li><strong>Vérifiez que <span lang="en">GoByte / ON</span> s’affiche.</strong> L’application indique le préréglage choisi. L’écran du boîtier affiche le temps restant avant le prochain changement.</li>
+            <li><strong>Appuyez sur <span lang="en">Exit GoByte</span></strong> pour retrouver l’angle de départ et l’écran principal. Quittez le mode avant de régler l’angle manuellement ou de choisir un autre préréglage.</li>
+          </ol>
+
+          <div class="manual-gobyte">
+            <table class="manual-presets">
+              <caption>Préréglages GoByte</caption>
+              <thead><tr><th scope="col">Variation de l’angle</th><th scope="col">Intervalle</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">+5° ou −5°</th><td>2, 4 ou 6 min</td></tr>
+                <tr><th scope="row">+10° ou −10°</th><td>4 min</td></tr>
+              </tbody>
+            </table>
+            <figure class="manual-lcd">
+              <img src="../assets/image/lcd-v35-gobyte.png" width="320" height="256" alt="Boîtier KSC en mode GoByte avec un compte à rebours de 240 secondes et une variation de 10 degrés" loading="lazy">
+              <figcaption>Compte à rebours GoByte sur le boîtier</figcaption>
+            </figure>
+          </div>
+          <p class="manual-note">Vous pouvez aussi appuyer une seule fois sur le bouton du boîtier pour quitter GoByte, même si le téléphone a perdu la connexion.</p>
+        </section>
+
+        <section id="setup" aria-labelledby="setup-title">
+          <h2 id="setup-title">Configurer le servo</h2>
+          <p>Ouvrez <strong lang="en">Setup maxAngle / CW or CCW</strong> dans l’application. Appuyez sur <strong lang="en">EXIT SETUP</strong> pour revenir à l’écran principal.</p>
+
+          <div class="manual-setting">
+            <h3>Régler l’angle maximal</h3>
+            <p>Le moteur arrêté, appuyez sur <strong lang="en">Select maxAngle</strong> et choisissez un angle de <strong>30° à 100°</strong>, par pas de 10°. Choisissez une limite qui donne à la tringlerie le débattement nécessaire sans la coincer ni forcer le levier des gaz.</p>
+            <p>Le KSC redémarre après la sélection. Reconnectez l’application et vérifiez le débattement de la tringlerie, moteur arrêté, avant de refaire un essai au ralenti.</p>
+          </div>
+
+          <div class="manual-setting">
+            <h3>Régler le sens de rotation</h3>
+            <p class="notice"><strong>Arrêtez le moteur et déconnectez la tringlerie du carburateur.</strong> Le bras du servo doit pouvoir bouger librement pendant l’essai. Changer le sens avec la tringlerie attachée peut endommager le servo ou la commande du carburateur.</p>
+            <p>Lors de l’installation initiale, appuyez sur <strong lang="en">Switch rotation CW or CCW</strong> pour alterner entre le sens horaire (CW) et le sens antihoraire (CCW). Le KSC enregistre le réglage et redémarre. Reconnectez l’application, vérifiez le sens pendant que le servo est encore détaché, puis suivez la procédure de raccordement du guide d’installation.</p>
+          </div>
+
+          <a href="installation.html">Lire le guide d’installation</a>
+        </section>
+
+        <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+          <h2 id="troubleshooting-title">Dépannage</h2>
+          <dl class="manual-faq">
+            <dt>Le KSC ne s’affiche pas dans <span lang="en">Select Bluetooth</span></dt>
+            <dd>Vérifiez que le boîtier est allumé et jumelé dans les paramètres Android. Autorisez l’accès au Bluetooth si Android le demande. Si le téléphone affiche un ancien nom ou numéro de série KSC, oubliez cet appareil dans les paramètres Android, jumelez-le de nouveau, puis sélectionnez-le dans l’application.</dd>
+            <dt>L’application affiche <span lang="en">Not Connected</span> après un changement de réglage</dt>
+            <dd>Attendez la fin du redémarrage du boîtier, puis utilisez <strong lang="en">Select Bluetooth</strong> pour vous reconnecter au KSC jumelé.</dd>
+            <dt>Les commandes manuelles sont indisponibles</dt>
+            <dd>Si l’application indique <strong lang="en">GoByte / ON</strong>, appuyez sur <strong lang="en">Exit GoByte</strong> pour revenir aux commandes principales.</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Kicker Speed Control</p>
+      <p><a href="../index.html">Retour au site KSC</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pair the Android app with your KSC, adjust the kicker throttle, use GoByte and set up the servo on a V35 box.">
+  <title>KSC App Manual | Kicker Speed Control</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/app-manual.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">KSC</span>
+        <span class="brand-name">Kicker Speed Control</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="presentation.html">Operation</a>
+        <a href="installation.html">Installation</a>
+        <a href="safety.html">Safety</a>
+        <a href="app-manual.html" aria-current="page">App manual</a>
+        <a class="language" href="../fr/app-manual.html" hreflang="fr" lang="fr">Français</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero manual-hero" aria-labelledby="manual-title">
+      <div class="wrap manual-hero-inner">
+        <div>
+          <h1 id="manual-title">KSC App Manual</h1>
+          <p class="lead">Connect your Android phone or tablet to the KSC V35, fine-tune the kicker throttle and use GoByte from the app.</p>
+          <a class="button" href="#connect">Connect the app</a>
+        </div>
+
+        <figure class="manual-figure">
+          <div class="manual-device" aria-hidden="true">
+            <div class="manual-angle">
+              <span>45.5</span><span class="manual-angle-limit">/ 90</span>
+            </div>
+            <div class="manual-angle-label">Angle / maxAngle</div>
+            <div class="manual-panel">
+              <div class="manual-key-row">
+                <span class="manual-key">−0.5°</span><span>Fine Tune Speed</span><span class="manual-key">+0.5°</span>
+              </div>
+              <div class="manual-key-row">
+                <span class="manual-key">−5°</span><span>Tune Speed</span><span class="manual-key">+5°</span>
+              </div>
+              <div class="manual-actions">
+                <span class="manual-key manual-key-rpm">MAX RPM</span><span class="manual-key">IDLE</span>
+              </div>
+              <span class="manual-go">Select GoByte Mode</span>
+            </div>
+          </div>
+          <figcaption>Illustrated view of the main app controls</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap manual-layout">
+      <nav class="manual-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ul>
+          <li><a href="#connect">Connect the app</a></li>
+          <li><a href="#controls">Main controls</a></li>
+          <li><a href="#gobyte">Use GoByte</a></li>
+          <li><a href="#setup">Set up the servo</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+        </ul>
+      </nav>
+
+      <div class="manual-content">
+        <section id="connect" aria-labelledby="connect-title">
+          <h2 id="connect-title">Connect the app</h2>
+          <ol class="manual-steps">
+            <li><strong>Pair in Android settings.</strong> Power on the KSC box. Turn on Bluetooth and pair with the KSC device that matches your unit’s serial number.</li>
+            <li><strong>Connect from the KSC app.</strong> Open the app, tap <strong>Select Bluetooth</strong>, then choose the paired KSC box. If several boxes are listed, check the serial number before selecting one.</li>
+            <li><strong>Check the main screen.</strong> The app returns to the main screen after you select a device. The red <strong>Not Connected</strong> banner disappears once the connection is established.</li>
+          </ol>
+        </section>
+
+        <section id="controls" aria-labelledby="controls-title">
+          <h2 id="controls-title">Main controls</h2>
+          <p>An example reading of <strong>45.5 / 90</strong> means the commanded servo angle is <strong>45.5°</strong> and the configured limit is <strong>90°</strong>. These numbers show servo settings in degrees. Use your boat’s instruments to check boat speed and engine RPM.</p>
+
+          <dl class="manual-controls">
+            <dt>Fine Tune Speed</dt>
+            <dd>Tap <strong>−0.5</strong> or <strong>+0.5</strong> for normal 0.5° steps. On V35, the first fine adjustment after reversing direction commands 1° to take up gear play.</dd>
+            <dt>Tune Speed</dt>
+            <dd>Tap <strong>−5</strong> or <strong>+5</strong> to change the angle by 5°. The command stays within the configured travel range.</dd>
+            <dt>MAX RPM</dt>
+            <dd>Press and hold to move toward the configured maximum angle. Release at any point to start returning to the previous setting. Some app builds label this button <strong>MAX SPEED</strong>.</dd>
+            <dt>IDLE</dt>
+            <dd>Tap to return the servo to <strong>0°</strong>, the idle position established during installation.</dd>
+          </dl>
+        </section>
+
+        <section id="gobyte" aria-labelledby="gobyte-title">
+          <h2 id="gobyte-title">Use GoByte</h2>
+          <p>GoByte briefly varies your trolling speed to try to get a reaction from a fish following the lure.</p>
+
+          <ol class="manual-steps">
+            <li><strong>Set your normal trolling speed.</strong> GoByte uses the servo angle at the time you start it.</li>
+            <li><strong>Tap Select GoByte Mode.</strong> Choose the direction and size of the change, plus the repeat interval. The first change starts immediately and lasts 10 seconds. The servo then returns to the starting angle until the next change.</li>
+            <li><strong>Check GoByte / ON.</strong> The app shows the selected preset. The box LCD shows the countdown to the next change.</li>
+            <li><strong>Tap Exit GoByte</strong> to restore your starting angle and return to the main screen. Exit before adjusting the angle manually or selecting another preset.</li>
+          </ol>
+
+          <div class="manual-gobyte">
+            <table class="manual-presets">
+              <caption>GoByte presets</caption>
+              <thead><tr><th scope="col">Servo change</th><th scope="col">Repeat interval</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">+5° or −5°</th><td>2, 4 or 6 min</td></tr>
+                <tr><th scope="row">+10° or −10°</th><td>4 min</td></tr>
+              </tbody>
+            </table>
+            <figure class="manual-lcd">
+              <img src="../assets/image/lcd-v35-gobyte.png" width="320" height="256" alt="KSC box in GoByte Mode with a 240-second countdown and a 10-degree step" loading="lazy">
+              <figcaption>GoByte countdown on the box</figcaption>
+            </figure>
+          </div>
+          <p class="manual-note">You can also press the box knob once to exit an active GoByte mode, including if the phone loses its connection.</p>
+        </section>
+
+        <section id="setup" aria-labelledby="setup-title">
+          <h2 id="setup-title">Set up the servo</h2>
+          <p>Open <strong>Setup maxAngle / CW or CCW</strong> in the app. Use <strong>EXIT SETUP</strong> to return to the main screen.</p>
+
+          <div class="manual-setting">
+            <h3>Set the maximum angle</h3>
+            <p>With the engine stopped, tap <strong>Select maxAngle</strong> and choose a value from <strong>30° to 100°</strong> in 10° steps. Choose a limit that lets the linkage move through its intended travel without binding or forcing the throttle lever.</p>
+            <p>The KSC restarts when you select a value. Reconnect the app and check the linkage travel with the engine stopped before testing at idle.</p>
+          </div>
+
+          <div class="manual-setting">
+            <h3>Set the rotation direction</h3>
+            <p class="notice"><strong>Stop the engine and disconnect the servo linkage from the carburetor.</strong> The servo arm must move freely during the direction test. Switching direction with the linkage attached can damage the servo or the carburetor linkage.</p>
+            <p>During initial installation, tap <strong>Switch rotation CW or CCW</strong> to toggle the direction. The KSC saves the setting and restarts. Reconnect the app, check the direction with the servo still detached, then follow the linkage procedure in the installation guide.</p>
+          </div>
+
+          <a href="installation.html">Read the installation guide</a>
+        </section>
+
+        <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+          <h2 id="troubleshooting-title">Troubleshooting</h2>
+          <dl class="manual-faq">
+            <dt>The KSC does not appear in Select Bluetooth</dt>
+            <dd>Check that the box is powered and paired in Android settings. Allow Bluetooth access if Android asks for it. If the phone shows an old KSC name or serial number, forget that entry in Android settings, pair with the box again and reselect it in the app.</dd>
+            <dt>The app shows Not Connected after a setting change</dt>
+            <dd>Wait for the box to finish restarting, then use <strong>Select Bluetooth</strong> to reconnect to the paired KSC.</dd>
+            <dt>The manual controls are unavailable</dt>
+            <dd>If the app shows <strong>GoByte / ON</strong>, tap <strong>Exit GoByte</strong> to return to the main controls.</dd>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Kicker Speed Control</p>
+      <p><a href="index.html">Back to the KSC site</a></p>
+    </div>
+  </footer>
+</body>
+</html>
