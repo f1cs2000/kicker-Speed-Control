@@ -1,200 +1,93 @@
-n/<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>KSC – Kicker Speed Control</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-        content="Kicker Speed Control (KSC) – Contrôle précis du ralenti pour moteurs kicker. Ajustez votre vitesse de pêche simplement et efficacement.">
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-      line-height: 1.6;
-      color: #222;
-    }
-    header, footer {
-      text-align: center;
-    }
-    h1 {
-      margin-bottom: 0;
-    }
-    .subtitle {
-      margin-top: 5px;
-      color: #555;
-    }
-    nav {
-      margin: 20px 0;
-    }
-    nav a {
-      text-decoration: none;
-      font-weight: bold;
-      margin: 0 10px;
-    }
-    hr {
-      margin: 40px 0;
-    }
-  </style>
+  <title>Kicker Speed Control (KSC) | Réglage des gaz pour la pêche à la traîne</title>
+  <meta name="description" content="Boîtier KSC pour petit moteur auxiliaire à carburateur, écran TFT, encodeur et application Android.">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-
 <body>
-
-<header>
-  <h1>Kicker Speed Control</h1>
-  <p class="subtitle">
-    Contrôle précis du ralenti pour moteurs kicker
-  </p>
-
-  <nav>
-    <strong>Français</strong> |
-    <a href="en/index.html">English</a>
-  </nav>
-</header>
-
-<main>
-
-<section>
-  <h2>Présentation</h2>
-  <p>
-    Le <strong>Kicker Speed Control (KSC)</strong> est un dispositif électronique
-    conçu pour aider au contrôle précis du ralenti des moteurs hors-bord
-    de type <em>kicker</em>, principalement utilisés pour la pêche à la traîne.
-  </p>
-
-  <p>
-    Il permet d’ajuster la vitesse de déplacement de façon simple,
-    stable et reproductible, sans devoir intervenir constamment
-    sur la manette du moteur.
-  </p>
-
-  <p>
-    Les ajustements peuvent également être effectués via l'application Android,
-    qui offre d'autres fonctionnalités pour optimiser le contrôle du moteur.
-    Pour plus de détails, consultez le document de présentation.
-  </p>
-</section>
-
-<hr>
-
-<section>
-  <h2>À qui s’adresse le KSC ?</h2>
-  <ul>
-    <li>Pêcheurs à la traîne recherchant un contrôle précis de la vitesse</li>
-    <li>Utilisateurs de moteurs kicker pour navigation lente</li>
-    <li>Personnes souhaitant améliorer le confort lors de longues sorties</li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>Principe de fonctionnement</h2>
-  <p>
-    Le KSC agit sur le contrôle du ralenti à l’aide d’un servo moteur
-    installé sur le moteur hors-bord.
-  </p>
-
-  <p>
-    Les ajustements sont effectués via une interface simple
-    composée d’un écran et d’un encodeur rotatif,
-    permettant des réglages fins et progressifs.
-  </p>
-</section>
-
-<hr>
-
-<section>
-  <h2>Caractéristiques principales</h2>
-  <ul>
-    <li>Contrôle précis par encodeur rotatif</li>
-    <li>Affichage clair et lisible</li>
-    <li>Alimentation directe 12–14 V du bateau</li>
-    <li>Électronique basée sur ESP32</li>
-    <li>Conception modulaire et évolutive</li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>Développement et essais</h2>
-  <p>
-    Le KSC a été développé et testé en conditions réelles.
-    Quatre embarcations ont participé aux essais
-    sur une saison complète de pêche.
-  </p>
-
-  <p>
-    Le produit est fonctionnel et éprouvé,
-    tout en restant ouvert aux améliorations et suggestions.
-  </p>
-</section>
-
-<hr>
-
-<section>
-  <h2>Disponibilité</h2>
-  <p>
-    Le Kicker Speed Control est actuellement offert en vente directe.
-  </p>
-
-  <p>
-    Pour plus d'information :
-  </p>
-
-  <p>
-    📧 <strong>Contact :</strong> <a href="mailto:martsgadgets@gmail.com">martsgadgets@gmail.com</a><br>
-    🇨🇦 Conçu et assemblé au Canada
-  </p>
-</section>
-
-<hr>
-
-<section>
-  <h2>Pages complémentaires</h2>
-  <ul>
-    <li><a href="fr/securite.html">Sécurité & Responsabilité</a></li>
-    <a href="fr/presentation.html">Présentation KSC</a>
-    <li><a href="fr/installation.html">Installation</a></li>
-     <li><a href="fr/order.html">Prix et Commande KSC</a></li>
-
-    <p style="color: #d9534f; font-weight: bold; margin-bottom: 10px;">
-    Désolé, ces documents sont en cours de traduction.
-  </p>
-
-<li>
-      <a href="https://f1cs2000.github.io/kicker-Speed-Control/assets/manuals/KSC%20App%20Manual.pdf" target="_blank">
-        📄 KSC App Manual (PDF)
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">KSC</span>
+        <span class="brand-name">Kicker Speed Control</span>
       </a>
-    </li>
-    <li>
-      <a href="https://youtu.be/SsAFhu262jI" target="_blank">
-        ▶️ KSC Presentation Video
-      </a>
-    </li>
-    <li>
-  <a href="https://youtu.be/t6EZZAE2zuU" target="_blank">
-    ▶️ KSC Live Testing (YouTube)
-       </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="index.html" aria-current="page">Accueil</a>
+        <a href="fr/presentation.html">Utilisation</a>
+        <a href="fr/installation.html">Installation</a>
+        <a href="fr/securite.html">Sécurité</a>
+        <a href="fr/order.html">Commander</a>
+        <a class="language" href="en/index.html" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
 
-     </li>
-    
-  </ul>
-</section>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <h1>Kicker Speed Control</h1>
+          <p class="lead">Réglez finement les gaz de votre moteur auxiliaire pendant la pêche à la traîne, depuis le boîtier KSC ou l’application Android.</p>
+          <div class="actions">
+            <a class="button" href="fr/presentation.html">Voir les commandes</a>
+            <a class="button button-secondary" href="fr/installation.html">Guide d’installation</a>
+          </div>
+        </div>
+        <figure class="lcd">
+          <img src="assets/image/lcd-v35-normal.png" width="320" height="256" alt="Écran KSC V35 indiquant 45,5 degrés et une limite de 90 degrés">
+          <figcaption>Écran normal de la V35 · angle de consigne et limite configurée</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="section" aria-labelledby="commandes">
+        <h2 id="commandes">Les commandes à bord</h2>
+        <div class="feature-grid">
+          <article class="feature">
+            <h3>Pas de 0,5°</h3>
+            <p>L’encodeur du boîtier ajuste l’angle par crans. Un clic ramène le servo à la position de ralenti réglée à l’installation.</p>
+          </article>
+          <article class="feature">
+            <h3>GoByte</h3>
+            <p>Appliquez des variations temporaires aux intervalles du préréglage choisi, directement sur le LCD ou depuis l’application Android.</p>
+          </article>
+          <article class="feature">
+            <h3>MAX RPM</h3>
+            <p>Atteignez l’angle maximal configuré tant que la commande est maintenue. Au relâchement, le servo revient à la position précédente.</p>
+          </article>
+        </div>
+      </section>
+      <section class="section split" aria-labelledby="moteur">
+        <div>
+          <h2 id="moteur">Pour votre moteur auxiliaire</h2>
+          <p>Le KSC utilise un microcontrôleur et un servomoteur qui actionne le levier du carburateur. Il est conçu pour les petits moteurs hors-bord auxiliaires à carburateur jusqu’à 15 ch. Vérifiez le montage et le débattement sur votre modèle.</p>
+          <p>Le boîtier TFT avec encodeur fonctionne seul. L’application Android communique avec le KSC en Bluetooth et ajoute les commandes par pas de 5°.</p>
+          <p>Le projet KSC a été essayé sur quatre embarcations pendant une saison de pêche.</p>
+      <a href="fr/securite.html">Lire les consignes de sécurité</a>
+        </div>
+        <div>
+          <h2>Ressources</h2>
+          <ul class="resource-list">
+            <li><a href="assets/manuals/KSC%20App%20Manual.pdf">Manuel de l’application · PDF en anglais</a></li>
+            <li><a href="https://youtu.be/SsAFhu262jI" target="_blank" rel="noopener noreferrer">KSC Presentation Video</a></li>
+            <li><a href="https://youtu.be/t6EZZAE2zuU" target="_blank" rel="noopener noreferrer">KSC Live Testing (YouTube)</a></li>
+            <li><a href="fr/order.html">Prix et commande</a></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
 
-</main>
-
-<footer>
-  <hr>
-  <p>© Kicker Speed Control – Tous droits réservés</p>
-  <p>
-    <img src="https://visitor-badge.laobi.icu/badge?page_id=f1cs2000.kicker-Speed-Control&style=flat" 
-         alt="visiteurs"/>
-  </p>
-</footer>
-
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Kicker Speed Control · Conçu et assemblé au Canada</p>
+      <p><a href="mailto:martsgadgets@gmail.com">martsgadgets@gmail.com</a></p>
+      <img class="visitor-counter" src="https://visitor-badge.laobi.icu/badge?page_id=f1cs2000.kicker-Speed-Control&amp;style=flat" alt="Compteur de visites" loading="lazy">
+    </div>
+  </footer>
 </body>
 </html>

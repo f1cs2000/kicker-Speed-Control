@@ -1,148 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>KSC – Kicker Speed Control</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kicker Speed Control (KSC) – Contrôle précis du ralenti pour moteurs kicker. Ajustez la vitesse de votre moteur simplement et efficacement.">
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-      line-height: 1.6;
-      color: #222;
-    }
-    header, footer {
-      text-align: center;
-    }
-    h1 {
-      margin-bottom: 0;
-    }
-    .subtitle {
-      margin-top: 5px;
-      color: #555;
-    }
-    nav {
-      margin: 20px 0;
-    }
-    nav a {
-      text-decoration: none;
-      font-weight: bold;
-      margin: 0 10px;
-    }
-    hr {
-      margin: 40px 0;
-    }
-    ul {
-      margin-left: 20px;
-    }
-  </style>
+  <title>Utilisation du KSC V35</title>
+  <meta name="description" content="Commandes du KSC V35, démarrage, GoByte, MAX RPM, réglages du servo et application Android.">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">KSC</span>
+        <span class="brand-name">Kicker Speed Control</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="../fr/presentation.html" aria-current="page">Utilisation</a>
+        <a href="../fr/installation.html">Installation</a>
+        <a href="../fr/securite.html">Sécurité</a>
+        <a href="../fr/order.html">Commander</a>
+        <a class="language" href="../en/presentation.html" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <h1>Kicker Speed Control</h1>
-  <p class="subtitle">
-    Contrôle précis du ralenti pour moteurs kicker
-  </p>
+  <main id="main" class="prose">
+    <header class="page-title">
+      <h1>Utiliser le KSC</h1>
+      <p class="lead">Les commandes du boîtier TFT et de l’application Android pour le micrologiciel V35.</p>
+    </header>
+    <section>
+      <h2>Au démarrage</h2>
+      <p>Après quatre secondes, le logo reste à l’écran. Tournez l’encodeur pour commencer à régler l’angle. Un clic ouvre la page indiquant le mode CW ou CCW, l’angle maximal, le numéro de série, l’adresse Bluetooth et la version. <strong>Retour</strong> ramène au logo.</p>
+      <div class="screen-grid">
+        <figure>
+          <img src="../assets/image/lcd-v35-demarrage.png" width="320" height="256" alt="Écran de démarrage bleu marine et blanc du KSC V35">
+          <figcaption>Démarrage</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/image/lcd-v35-normal.png" width="320" height="256" alt="Affichage de l’angle de consigne et de la limite">
+          <figcaption>Réglage de l’angle</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/image/lcd-v35-gobyte.png" width="320" height="256" alt="Écran GoByte avec le compte à rebours">
+          <figcaption>GoByte actif</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>Commandes du boîtier</h2>
+      <dl class="controls">
+        <dt>Tourner</dt><dd>À droite pour augmenter, à gauche pour diminuer. Le pas est de 0,5°. Le premier cran après un changement de sens commande 1° pour compenser le jeu.</dd>
+        <dt>Clic court</dt><dd>Ramène le servo à la position de ralenti. Quitte GoByte lorsque ce mode est actif.</dd>
+        <dt>Maintenir 1 s</dt><dd>Ouvre GoByte. Tournez pour choisir un préréglage et cliquez pour le lancer.</dd>
+        <dt>MAX RPM</dt><dd>Tournez d’au moins trois crans dans le même sens en une demi-seconde, puis maintenez le bouton dans la demi-seconde qui suit. Au relâchement, le servo revient à l’angle qu’il avait avant les crans rapides.</dd>
+        <dt>Maintenir 20 s</dt><dd>Ouvre les réglages de l’angle maximal et du sens du servo. Maintenez l’appui si GoByte s’affiche en cours de route.</dd>
+      </dl>
+      <p class="notice">Le LCD affiche l’angle de consigne en degrés. Le régime réel du moteur dépend de l’installation et des conditions de navigation.</p>
+    </section>
+    <section>
+      <h2>GoByte et application Android</h2>
+      <p>GoByte applique une variation de 5° ou de 10° pendant dix secondes, selon le préréglage. Les intervalles proposés sont de deux, quatre ou six minutes selon le mode. Le compte à rebours s’affiche sur la boîte. Vous pouvez activer et quitter GoByte depuis le boîtier ou l’application.</p>
+      <p>L’application communique en Bluetooth classique avec le boîtier. Elle propose les pas de 0,5° et de 5°, <strong>IDLE</strong> et <strong>MAX RPM</strong>. Relâcher <strong>MAX RPM</strong> interrompt la montée et ramène le servo à la position précédente.</p>
+      <a href="../assets/manuals/KSC%20App%20Manual.pdf">Consulter le manuel de l’application (PDF en anglais)</a>
+    </section>
+    <section>
+      <h2>Angle maximal et sens du servo</h2>
+      <p>Dans les réglages du boîtier, choisissez une limite entre 30° et 100°. Choisissez une limite adaptée à la course de votre montage. Le boîtier mémorise ce réglage et redémarre après confirmation.</p>
+      <p class="notice">Avant de changer le sens CW ou CCW, détachez le servo du carburateur et laissez le bras libre sur toute sa course. Choisissez la langue de l’avertissement, sélectionnez <strong>OK</strong> et cliquez deux fois en moins d’une seconde.</p>
+      <a href="installation.html">Lire le guide d’installation</a>
+    </section>
+  </main>
 
-  <nav>
-    <strong>Français</strong> |
-    <a href="../en/index.html">English</a>
-  </nav>
-</header>
-
-<main>
-
-<section>
-  <h2>Caractéristiques principales</h2>
-  <ul>
-    <li>Grande précision dans le contrôle de l’angle du servo (vitesse du Kicker)</li>
-    <li>Contrôle du sens de rotation du servo (horaire ou antihoraire)</li>
-    <li>Si l’application redémarre, reprend la dernière position</li>
-    <li>Mémorisation de l’angle maximum configuré</li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>Application (Android/App)</h2>
-
-  <h3>Boutons de contrôle</h3>
-  <ul>
-    <li>Augmenter l’angle de 0,5°</li>
-    <li>Augmenter l’angle de 5°</li>
-    <li>Diminuer l’angle de 0,5°</li>
-    <li>Diminuer l’angle de 5°</li>
-    <li><strong>IDLE</strong> – Revenir au ralenti</li>
-    <li><strong>MAX SPEED</strong> – Pleine puissance (doit être maintenu)</li>
-  </ul>
-
-  <h3>Bouton GoByte</h3>
-  <ul>
-    <li>Donne une poussée ou réduit la vitesse pendant 10 secondes</li>
-    <li>Cycles configurables :
-      <ul>
-        <li>Toutes les 2 minutes</li>
-        <li>Toutes les 4 minutes</li>
-        <li>Toutes les 6 minutes</li>
-        <li>Poussée ou réduction plus forte toutes les 4 minutes</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h3>Bouton SETUP</h3>
-  <ul>
-    <li>Définir le sens de rotation du servo (une seule fois lors de l’installation)</li>
-    <li>Définir l’angle maximum souhaité (réglable entre 30 et 100°)</li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>Boîte KSC</h2>
-  <ul>
-    <li>Boîtier avec écran et encodeur rotatif à poussoir (étanche, résistant aux éclaboussures)</li>
-  </ul>
-
-  <h3>À l’allumage, l’écran affiche :</h3>
-  <ul>
-    <li>Numéro de série</li>
-    <li>Adresse MAC Bluetooth</li>
-    <li>Version du programme</li>
-  </ul>
-
-  <h3>En fonctionnement, l’écran affiche :</h3>
-  <ul>
-    <li>L’angle du servo (identique à l’application)</li>
-    <li>Mode GoByte sélectionné (si actif)
-      <ul>
-        <li>Nombre de secondes avant la prochaine poussée</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h3>Fonctions du bouton de l’encodeur :</h3>
-  <ul>
-    <li>Tourner le bouton pour ajuster l’angle du servo (mise à jour automatique dans l’application)</li>
-    <li>Pousser le bouton pour revenir au ralenti</li>
-  </ul>
-</section>
-
-</main>
-
-<footer>
-  <hr>
-  <p>
-    © Kicker Speed Control – Tous droits réservés
-  </p>
-</footer>
-
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Kicker Speed Control · Conçu et assemblé au Canada</p>
+      <p><a href="mailto:martsgadgets@gmail.com">martsgadgets@gmail.com</a></p>
+    </div>
+  </footer>
 </body>
 </html>

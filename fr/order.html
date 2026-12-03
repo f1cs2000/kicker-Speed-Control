@@ -1,96 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Commander KSC – Kicker Speed Control</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 700px;
-      margin: auto;
-      padding: 20px;
-      line-height: 1.6;
-    }
-    h1 {
-      text-align: center;
-    }
-    label {
-      font-weight: bold;
-      display: block;
-      margin-top: 15px;
-    }
-    input, textarea, select {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      box-sizing: border-box;
-    }
-    button {
-      margin-top: 20px;
-      padding: 12px 20px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    p.note {
-      font-size: 0.95em;
-      color: #333;
-      margin-top: 10px;
-    }
-  </style>
+  <title>Commander un KSC | Kicker Speed Control</title>
+  <meta name="description" content="Remplissez le formulaire pour faire parvenir votre demande de commande.">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">KSC</span>
+        <span class="brand-name">Kicker Speed Control</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="../fr/presentation.html">Utilisation</a>
+        <a href="../fr/installation.html">Installation</a>
+        <a href="../fr/securite.html">Sécurité</a>
+        <a href="../fr/order.html" aria-current="page">Commander</a>
+        <a class="language" href="../en/order.html" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
 
-<h1>Commander Kicker Speed Control (KSC)</h1>
+  <main id="main" class="prose">
+    <header class="page-title">
+      <h1>Commander un KSC</h1>
+      <p class="lead">Remplissez le formulaire pour faire parvenir votre demande de commande.</p>
+    </header>
 
-<p>
-Prix spécial pour les premières commandes : <strong>285 $ CAD par unité</strong> (livraison incluse au Canada, Xpresspost).
-</p>
+    <section>
+      <p class="price">285 $ CAD par unité</p>
+      <p>Prix spécial pour les premières commandes. Livraison Xpresspost incluse au Canada.</p>
+    </section>
+    <section>
+      <h2>Formulaire de commande</h2>
+      <p>Les instructions de paiement Interac seront envoyées par courriel après réception de la demande.</p>
+      <form action="https://formspree.io/f/xzdapjkb" method="POST">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">Nom complet</label>
+            <input type="text" name="name" id="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Adresse courriel</label>
+            <input type="email" name="email" id="email" autocomplete="email" required>
+          </div>
+          <div class="field field-wide">
+            <label for="address">Adresse de livraison</label>
+            <textarea name="address" id="address" rows="4" autocomplete="shipping street-address" required></textarea>
+          </div>
+          <div class="field">
+            <label for="country">Pays</label>
+            <input type="text" name="country" id="country" value="Canada" autocomplete="shipping country-name" required>
+          </div>
+          <div class="field">
+            <label for="quantity">Quantité</label>
+            <select name="quantity" id="quantity">
+              <option value="1">1 unité</option>
+              <option value="2">2 unités</option>
+              <option value="3">3 unités</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="message">Notes supplémentaires (facultatif)</label>
+            <textarea name="message" id="message" rows="4"></textarea>
+          </div>
+        </div>
+        <input type="hidden" name="_subject" value="Nouvelle commande KSC">
+        <input type="hidden" name="_redirect" value="https://f1cs2000.github.io/kicker-Speed-Control/fr/thank-you.html">
+        <div class="check-row">
+          <input type="checkbox" id="safety" name="safety_agreement" required>
+          <label for="safety">J’ai lu et j’accepte les conditions de <a href="securite.html">sécurité et de responsabilité</a>.</label>
+        </div>
+        <button class="button" type="submit">Envoyer la commande</button>
+      </form>
+    </section>
+  </main>
 
-<p class="note">
-Veuillez remplir le formulaire ci-dessous. Après l’envoi, vous serez redirigé vers une page de confirmation avec les instructions pour le paiement via Interac e-Transfer.
-</p>
-
-<form action="https://formspree.io/f/xzdapjkb" method="POST">
-
-  <label for="name">Nom complet</label>
-  <input type="text" name="name" id="name" required>
-
-  <label for="email">Adresse email</label>
-  <input type="email" name="email" id="email" required>
-
-  <label for="address">Adresse de livraison</label>
-  <textarea name="address" id="address" rows="4" required></textarea>
-
-  <label for="country">Pays</label>
-  <input type="text" name="country" id="country" value="Canada" required>
-
-  <label for="quantity">Quantité</label>
-  <select name="quantity" id="quantity">
-    <option value="1">1 unité</option>
-    <option value="2">2 unités</option>
-    <option value="3">3 unités</option>
-  </select>
-
-  <label for="message">Notes supplémentaires (facultatif)</label>
-  <textarea name="message" id="message" rows="4"></textarea>
-
-  <input type="hidden" name="_subject" value="Nouvelle commande KSC">
-  <input type="hidden" name="_redirect" value="https://f1cs2000.github.io/kicker-Speed-Control/fr/thank-you.html">
-
-  <div style="margin-top: 20px; display: flex; align-items: flex-start; gap: 10px;">
-    <input type="checkbox" id="safety" name="safety_agreement" required style="width: auto; margin-top: 5px;">
-    <label for="safety" style="font-weight: normal; margin-top: 0;">
-      J'ai lu et j'accepte les conditions de 
-      <a href="https://f1cs2000.github.io/kicker-Speed-Control/fr/securite.html" target="_blank">sécurité et de responsabilité (Sécurité & Responsabilité)</a>.
-    </label>
-  </div>
-
-  <button type="submit">Envoyer la commande</button>
-
-</form>
-
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Kicker Speed Control · Conçu et assemblé au Canada</p>
+      <p><a href="mailto:martsgadgets@gmail.com">martsgadgets@gmail.com</a></p>
+    </div>
+  </footer>
 </body>
 </html>

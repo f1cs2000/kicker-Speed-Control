@@ -1,239 +1,194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Installation – KSC</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-        content="Guide d’installation détaillé du Kicker Speed Control (KSC). Suivez ces étapes pour une installation sécuritaire et efficace.">
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-      line-height: 1.6;
-      color: #222;
-    }
-    header, footer {
-      text-align: center;
-    }
-    h1 {
-      margin-bottom: 0;
-    }
-    .subtitle {
-      margin-top: 5px;
-      color: #555;
-    }
-    nav {
-      margin: 20px 0;
-    }
-    nav a {
-      text-decoration: none;
-      font-weight: bold;
-      margin: 0 10px;
-    }
-    hr {
-      margin: 40px 0;
-    }
-  </style>
+  <title>Installation | Kicker Speed Control</title>
+  <meta name="description" content="Montage du boîtier, alimentation et réglage de la tringlerie pour les kits à câbles numérotés.">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">KSC</span>
+        <span class="brand-name">Kicker Speed Control</span>
+      </a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="../index.html">Accueil</a>
+        <a href="../fr/presentation.html">Utilisation</a>
+        <a href="../fr/installation.html" aria-current="page">Installation</a>
+        <a href="../fr/securite.html">Sécurité</a>
+        <a href="../fr/order.html">Commander</a>
+        <a class="language" href="../en/installation.html" hreflang="en" lang="en">English</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <h1>Installation</h1>
-  <p class="subtitle">Guide d’installation du Kicker Speed Control (KSC)</p>
+  <main id="main" class="prose">
+    <header class="page-title">
+      <h1>Installation</h1>
+      <p class="lead">Montage du boîtier, alimentation et réglage de la tringlerie pour les kits à câbles numérotés.</p>
+    </header>
+    <div class="notice">Le 12 V du bateau alimente l’entrée prévue du kit. Utilisez la sortie régulée spécifiée pour le servo. Coupez l’alimentation avant le câblage et laissez le servo détaché du carburateur pendant les vérifications de sens.</div>
+    <section>
+      <h2>Matériel requis</h2>
+      <ul>
+        <li><strong>Outils :</strong> Tournevis, clé Allen, pince coupante, pince à dénuder</li>
+        <li><strong>Quincaillerie :</strong> Fil électrique, cosses, attaches (tie-wrap), ruban électrique</li>
+      </ul>
+    </section>
 
-  <nav>
-    <strong>Français</strong> |
-    <a href="../en/index.html">English</a>
-  </nav>
-</header>
+    <section>
+      <h2>Contenu du Kit</h2>
 
-<main>
+      <p>
+        Le kit KSC comprend tous les composants électroniques essentiels nécessaires à l'installation.
+        Seuls des outils de base et le matériel de montage sont requis pour finaliser l’installation.
+      </p>
 
-<section>
-  <h2>Matériel requis</h2>
-  <ul>
-    <li><strong>Outils :</strong> Tournevis, clé Allen, pince coupante, pince à dénuder</li>
-    <li><strong>Quincaillerie :</strong> Fil électrique, cosses, attaches (tie-wrap), ruban électrique</li>
-  </ul>
-</section>
+      <figure>
+        <img src="../assets/image/Kit.jpg" alt="Pièces numérotées du kit KSC" width="474" height="405" loading="lazy">
+        <figcaption>Photo de référence pour les pièces numérotées du kit</figcaption>
+      </figure>
 
-<hr>
-
-<section>
-  <h2>Contenu du Kit</h2>
-
-  <p>
-    Le kit KSC comprend tous les composants électroniques essentiels nécessaires à l'installation.
-    Seuls des outils de base et le matériel de montage sont requis pour finaliser l’installation.
-  </p>
-
-  <img src="../assets/image/Kit.jpg" alt="KSC Kit Components" style="max-width:100%; height:auto; border:1px solid #ccc; margin: 20px 0;">
-
-  <ul>
-    <li><strong>1.</strong> Boîte KSC</li>
-    <li><strong>2.</strong> Support KSC avec ruban adhésif double-face</li>
-    <li><strong>3.</strong> Servo de haute qualité avec régulateur de tension 5V intégré 3A</li>
-    <li><strong>4.</strong> Accessoires d’actionnement du servo (pour connecter le servo au carburateur)</li>
-    <li><strong>5.</strong> Câble d’alimentation KSC</li>
-    <li><strong>6.</strong> Câble d’alimentation pour le servo et la boîte KSC</li>
-    <li><strong>7.</strong> Liaison spéciale pour connecter l’actionneur du servo au carburateur du moteur</li>
-  </ul>
-</section>
+      <ul>
+        <li><strong>1.</strong> Boîte KSC</li>
+        <li><strong>2.</strong> Support KSC avec ruban adhésif double-face</li>
+        <li><strong>3.</strong> Servo avec régulateur de tension. Vérifiez la tension de sortie indiquée sur votre kit.</li>
+        <li><strong>4.</strong> Accessoires d’actionnement du servo (pour connecter le servo au carburateur)</li>
+        <li><strong>5.</strong> Câble d’alimentation KSC</li>
+        <li><strong>6.</strong> Câble d’alimentation pour le servo et la boîte KSC</li>
+        <li><strong>7.</strong> Liaison spéciale pour connecter l’actionneur du servo au carburateur du moteur</li>
+      </ul>
+    </section>
 
 
   
-<section>
-  <h2>1. Installation du boîtier KSC</h2>
-  <ul>
-    <li>Choisir un emplacement approprié pour installer le support du boîtier KSC.</li>
-    <li>Retirer la pellicule protectrice du support et le fixer solidement.</li>
-    <li>Insérer le boîtier KSC dans son support.</li>
-    <li>Utiliser l’un des deux <strong>câbles #6</strong> fournis dans le kit (ils sont identiques).</li>
-    <li>
-      Connecter le <strong>fil rouge</strong> au <strong>12 V positif</strong>, idéalement alimenté lorsque
-      l’interrupteur principal du tableau de bord est en position ON.
-    </li>
-    <li>Connecter le <strong>fil vert</strong> au <strong>12 V négatif (masse)</strong>.</li>
-    <li>
-      Faire passer le <strong>fil blanc</strong> jusqu’au fil blanc du servo moteur du kicker.
-      (Ce fil doit être fourni par l’installateur.)
-    </li>
-    <li>
-      <strong>AVERTISSEMENT :</strong> Si le servo et le boîtier KSC ne sont pas alimentés par la même batterie,
-      les deux batteries doivent partager une masse commune.
-    </li>
-    <li>
-      Une fois l’alimentation branchée, connecter le câble #6 au <strong>câble #5</strong> fourni dans le kit,
-      puis brancher le USB-C au boîtier KSC afin de vérifier qu’il s’allume correctement.
-      Débrancher ensuite le USB-C après le test.
-    </li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>2. Installation du servo sur le kicker</h2>
-  <ul>
-    <li>L’installation du servo est souvent l’étape la plus délicate.</li>
-    <li>
-      Des kits d’installation sont disponibles en ligne selon la marque, le modèle et l’année du kicker.
-      Les supports fournis ne s’ajustent pas toujours parfaitement, mais certaines pièces sont souvent utiles.
-    </li>
-    <li>
-      Selon notre expérience, dans plus de 50 % des installations, le servo peut être fixé directement
-      sur un support métallique du moteur du kicker, aligné avec le carburateur,
-      à l’aide d’attaches robustes (tie-wrap).
-      (Des photos seront ajoutées ultérieurement.)
-    </li>
-    <li>Connecter le second <strong>câble #6</strong> fourni dans le kit.</li>
-    <li>
-      Connecter le <strong>fil rouge</strong> à une source <strong>12 V positif permanente</strong>
-      (généralement la borne du solénoïde de démarrage).
-      Le servo ne consomme aucun courant, ou très peu, lorsqu’il n’est pas actionné.
-    </li>
-    <li>Connecter le <strong>fil vert</strong> à une masse solide du moteur du kicker.</li>
-    <li>Connecter le <strong>fil blanc</strong> au fil blanc provenant du boîtier KSC.</li>
-    <li>Brancher le connecteur au servo moteur.</li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>3. Test du boîtier KSC et du servo</h2>
-  <ul>
-    <li>Brancher le câble USB-C au boîtier KSC.</li>
-    <li>Connecter l’application Android au boîtier KSC.</li>
-    <li>Appuyer sur le bouton <strong>VITESSE MAX</strong> et vérifier que le servo se déplace dans la bonne direction.</li>
-    <li>
-      Si la direction est incorrecte, aller dans le menu <strong>SETUP</strong> de l’application et appuyer sur
-      <strong>Changer le sens de rotation (CW / CCW)</strong>.
-      Le boîtier KSC redémarrera et l’application devra être reconnectée.
-    </li>
-    <li>
-      <strong>IMPORTANT :</strong> Ne jamais changer le sens de rotation lorsque le servo est relié
-      au carburateur. Cette étape doit être effectuée uniquement lors de l’installation initiale
-      et elle est sauvegardée dans le boîtier KSC.
-    </li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>4. Liaison du servo au carburateur</h2>
-  <ul>
-    <li>Utiliser, si possible, les pièces du kit d’installation spécifique à votre modèle de kicker.</li>
-    <li>
-      La <strong>liaison spéciale #7</strong> fournie dans le kit KSC peut être utilisée dans plusieurs cas.
-      Elle peut nécessiter d’être coupée à la bonne longueur et remodelée.
-    </li>
-    <li>
-      Toujours utiliser le trou de l’actionneur le plus près de l’axe du servo afin d’obtenir
-      un réglage de vitesse plus précis.
-      Si vous utilisez l’actionneur en nylon fourni, coupez l’excédent.
-    </li>
-    <li>
-      Lors de la liaison, assurez-vous que le servo est réglé à <strong>0 degré</strong>
-      et que le papillon du kicker est complètement fermé.
-    </li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>5. Test final avec le moteur en marche</h2>
-  <ul>
-    <li>Démarrer le moteur du kicker et être prêt à l’arrêter immédiatement en cas de problème.</li>
-    <li>
-      Lorsque le moteur tourne au ralenti, tourner le bouton encodeur du boîtier KSC.
-      Le régime moteur (RPM) doit augmenter ou diminuer en conséquence.
-    </li>
-    <li>
-      Si le servo n’atteint pas le régime élevé ou a trop de débattement :
+    <section>
+      <h2>1. Installation du boîtier KSC</h2>
       <ul>
-        <li>Régler le boîtier KSC à <strong>Vitesse 0</strong>.</li>
-        <li>Aller dans le menu <strong>SETUP</strong> de l’application.</li>
-        <li>Sélectionner <strong>Max Angle</strong> et ajuster selon vos besoins.</li>
-        <li>Tester de nouveau avec le bouton <strong>VITESSE MAX</strong>.</li>
+        <li>Choisir un emplacement approprié pour installer le support du boîtier KSC.</li>
+        <li>Retirer la pellicule protectrice du support et le fixer solidement.</li>
+        <li>Insérer le boîtier KSC dans son support.</li>
+        <li>Utiliser l’un des deux <strong>câbles #6</strong> fournis dans le kit (ils sont identiques).</li>
+        <li>
+          Connecter le <strong>fil rouge</strong> au <strong>12 V positif</strong>, idéalement alimenté lorsque
+          l’interrupteur principal du tableau de bord est en position ON.
+        </li>
+        <li>Connecter le <strong>fil vert</strong> au <strong>12 V négatif (masse)</strong>.</li>
+        <li>
+          Faire passer le <strong>fil blanc</strong> jusqu’au fil blanc du servo moteur du kicker.
+          (Ce fil doit être fourni par l’installateur.)
+        </li>
+        <li>
+          <strong>AVERTISSEMENT :</strong> Si le servo et le boîtier KSC ne sont pas alimentés par la même batterie,
+          les deux batteries doivent partager une masse commune.
+        </li>
+        <li>
+          Une fois l’alimentation branchée, connecter le câble #6 au <strong>câble #5</strong> fourni dans le kit,
+          puis brancher le USB-C au boîtier KSC afin de vérifier qu’il s’allume correctement.
+          Débrancher ensuite le USB-C après le test.
+        </li>
       </ul>
-    </li>
-  </ul>
-</section>
+    </section>
 
-<hr>
+    <section>
+      <h2>2. Installation du servo sur le kicker</h2>
+      <ul>
+        <li>L’installation du servo est souvent l’étape la plus délicate.</li>
+        <li>
+          Des kits d’installation sont disponibles en ligne selon la marque, le modèle et l’année du kicker.
+          Les supports fournis ne s’ajustent pas toujours parfaitement, mais certaines pièces sont souvent utiles.
+        </li>
+        <li>
+          Fixez le servo sur un support adapté au moteur, de façon à aligner la tringlerie avec le levier du carburateur.
+        </li>
+        <li>Connecter le second <strong>câble #6</strong> fourni dans le kit.</li>
+        <li>
+          Brancher le <strong>fil rouge du côté entrée de l’ensemble régulé</strong> au <strong>12 V positif</strong> indiqué pour votre kit. Le servo est alimenté par la sortie du régulateur à sa tension nominale.
+        </li>
+        <li>Connecter le <strong>fil vert</strong> à une masse solide du moteur du kicker.</li>
+        <li>Connecter le <strong>fil blanc</strong> au fil blanc provenant du boîtier KSC.</li>
+        <li>Brancher le connecteur au servo moteur.</li>
+      </ul>
+    </section>
 
-<section>
-  <h2>Profitez de votre KSC</h2>
-  <p>
-    Votre système KSC est maintenant prêt à être utilisé.
-    N’oubliez pas de visionner la vidéo <strong>KSC Live Testing</strong>
-    et de consulter le <strong>manuel de l’application KSC</strong>.
-    <br><strong>Bonne pêche !</strong>
-  </p>
-</section>
+    <section>
+      <h2>3. Test du boîtier KSC et du servo</h2>
+      <ul>
+        <li>Brancher le câble USB-C au boîtier KSC.</li>
+        <li>Connecter l’application Android au boîtier KSC.</li>
+        <li>Moteur arrêté et servo détaché du carburateur, maintenir brièvement <strong>MAX RPM</strong> dans l’application et vérifier le sens du mouvement. Relâcher pour revenir à la position précédente.</li>
+        <li>
+          Si la direction est incorrecte, aller dans le menu <strong>SETUP</strong> de l’application et appuyer sur
+          <strong>Changer le sens de rotation (CW / CCW)</strong>.
+          Sur un boîtier V35, on peut aussi maintenir l’encodeur 20 s depuis l’écran normal, choisir <strong>Sens / Direction</strong>, sélectionner la langue et confirmer par deux clics en moins d’une seconde. Le boîtier redémarre après le changement.
+        </li>
+        <li>
+          <strong>IMPORTANT :</strong> Ne jamais changer le sens de rotation lorsque le servo est relié
+          au carburateur. Cette étape doit être effectuée uniquement lors de l’installation initiale
+          et elle est sauvegardée dans le boîtier KSC.
+        </li>
+      </ul>
+    </section>
 
-<hr>
+    <section>
+      <h2>4. Liaison du servo au carburateur</h2>
+      <ul>
+        <li>Utiliser, si possible, les pièces du kit d’installation spécifique à votre modèle de kicker.</li>
+        <li>
+          La <strong>liaison spéciale #7</strong> fournie dans le kit KSC peut être utilisée dans plusieurs cas.
+          Elle peut nécessiter d’être coupée à la bonne longueur et remodelée.
+        </li>
+        <li>
+          Choisir un trou près de l’axe du servo si la tringlerie obtient ainsi la course nécessaire, sans forcer sur le carburateur.
+          Si vous utilisez l’actionneur en nylon fourni, coupez l’excédent.
+        </li>
+        <li>
+          Lors de la liaison, assurez-vous que le servo est réglé à <strong>0 degré</strong>
+          et que la manette du moteur repose sur sa butée normale de ralenti, sans forcer le papillon.
+        </li>
+      </ul>
+    </section>
 
-<section>
-  <p>
-     <a href="../index.html" style="text-decoration:none; font-weight:bold;">⬅ Retour à l’accueil</a>
-  </p>
-</section>
+    <section>
+      <h2>5. Test final avec le moteur en marche</h2>
+      <ul>
+        <li>Démarrer le moteur du kicker et être prêt à l’arrêter immédiatement en cas de problème.</li>
+        <li>
+          Lorsque le moteur tourne au ralenti, tourner le bouton encodeur du boîtier KSC.
+          Le régime moteur (RPM) doit augmenter ou diminuer en conséquence.
+        </li>
+        <li>
+          Si le servo n’atteint pas le régime élevé ou a trop de débattement :
+          <ul>
+            <li>Ramener le servo à <strong>0°</strong>.</li>
+            <li>Ouvrir les réglages de la boîte ou <strong>SETUP</strong> dans l’application.</li>
+            <li>Sélectionner <strong>Max Angle</strong> et ajuster selon vos besoins.</li>
+            <li>Vérifier le débattement moteur arrêté avant de refaire un essai au ralenti.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
 
-</main>
+    <section>
+      <h2>Profitez de votre KSC</h2>
+      <p>
+        Votre système KSC est maintenant prêt à être utilisé.
+        N’oubliez pas de visionner la vidéo <a href="https://youtu.be/t6EZZAE2zuU" target="_blank" rel="noopener noreferrer">KSC Live Testing</a>
+        et de consulter le <a href="../assets/manuals/KSC%20App%20Manual.pdf">manuel de l’application KSC</a>.
+        <br><strong>Bonne pêche !</strong>
+      </p>
+    </section>
+  </main>
 
-<footer>
-  <hr>
-  <p>© Kicker Speed Control – Tous droits réservés</p>
-</footer>
-
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Kicker Speed Control · Conçu et assemblé au Canada</p>
+      <p><a href="mailto:martsgadgets@gmail.com">martsgadgets@gmail.com</a></p>
+    </div>
+  </footer>
 </body>
 </html>

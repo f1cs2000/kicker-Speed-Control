@@ -1,156 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>KSC – Kicker Speed Control</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kicker Speed Control (KSC) – Precise control of idle speed for kicker motors. Easily and efficiently adjust your motor speed.">
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-      line-height: 1.6;
-      color: #222;
-    }
-    header, footer {
-      text-align: center;
-    }
-    h1 {
-      margin-bottom: 0;
-    }
-    .subtitle {
-      margin-top: 5px;
-      color: #555;
-    }
-    nav {
-      margin: 20px 0;
-    }
-    nav a {
-      text-decoration: none;
-      font-weight: bold;
-      margin: 0 10px;
-    }
-    hr {
-      margin: 40px 0;
-    }
-    ul {
-      margin-left: 20px;
-    }
-  </style>
+  <title>Using the KSC V35</title>
+  <meta name="description" content="KSC V35 controls, startup, GoByte, MAX RPM, servo settings and Android app.">
+  <link rel="stylesheet" href="../assets/site.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../en/index.html">
+        <span class="brand-mark" aria-hidden="true">KSC</span>
+        <span class="brand-name">Kicker Speed Control</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../en/index.html">Home</a>
+        <a href="../en/presentation.html" aria-current="page">Operation</a>
+        <a href="../en/installation.html">Installation</a>
+        <a href="../en/safety.html">Safety</a>
+        <a href="../en/order.html">Order</a>
+        <a class="language" href="../fr/presentation.html" hreflang="fr" lang="fr">Français</a>
+      </nav>
+    </div>
+  </header>
 
-<header>
-  <h1>Kicker Speed Control</h1>
-  <p class="subtitle">
-    Precise idle control for kicker motors
-  </p>
+  <main id="main" class="prose">
+    <header class="page-title">
+      <h1>Using the KSC</h1>
+      <p class="lead">TFT control-box and Android app controls for V35 firmware.</p>
+    </header>
+    <section>
+      <h2>At startup</h2>
+      <p>After four seconds, the logo stays on screen. Turn the knob to start adjusting the angle. A short press opens the CW or CCW mode, maximum angle, serial number, Bluetooth address and firmware version. <strong>Back</strong> returns to the logo.</p>
+      <div class="screen-grid">
+        <figure>
+          <img src="../assets/image/lcd-v35-demarrage.png" width="320" height="256" alt="Navy and white KSC V35 startup display">
+          <figcaption>Startup</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/image/lcd-v35-normal.png" width="320" height="256" alt="Commanded angle and limit on the operating screen">
+          <figcaption>Angle adjustment</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/image/lcd-v35-gobyte.png" width="320" height="256" alt="GoByte screen showing the countdown">
+          <figcaption>GoByte running</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section>
+      <h2>Control-box gestures</h2>
+      <dl class="controls">
+        <dt>Turn</dt><dd>Clockwise increases the angle and counterclockwise decreases it. The normal step is 0.5°. The first step after reversing direction is 1° to take up gear play.</dd>
+        <dt>Short press</dt><dd>Returns the servo to idle. Exits GoByte while that mode is active.</dd>
+        <dt>Hold for 1 s</dt><dd>Opens GoByte. Turn to choose a preset and press the knob to start it.</dd>
+        <dt>MAX RPM</dt><dd>Turn at least three clicks in one direction within half a second, then press and hold within the next half-second. Releasing returns the servo to the angle it held before the quick clicks.</dd>
+        <dt>Hold for 20 s</dt><dd>Opens the maximum-angle and servo-direction settings. Keep holding if GoByte appears along the way.</dd>
+      </dl>
+      <p class="notice">The LCD shows the commanded angle in degrees. Actual engine RPM depends on the installation and operating conditions.</p>
+    </section>
+    <section>
+      <h2>GoByte and the Android app</h2>
+      <p>GoByte applies a 5° or 10° change for ten seconds, depending on the preset. Presets use two-, four- or six-minute intervals. The box displays a countdown. You can start and exit GoByte from the box or the app.</p>
+      <p>The app communicates over Bluetooth Classic and provides 0.5° and 5° controls, <strong>IDLE</strong> and <strong>MAX RPM</strong>. Releasing <strong>MAX RPM</strong> interrupts the rise and returns the servo to its previous position.</p>
+      <a href="../assets/manuals/KSC%20App%20Manual.pdf">Read the KSC App Manual (PDF)</a>
+    </section>
+    <section>
+      <h2>Maximum angle and servo direction</h2>
+      <p>Choose a maximum angle from 30° to 100° in the control-box settings. Set a limit appropriate to your linkage travel. The box saves the setting and restarts after confirmation.</p>
+      <p class="notice">Before changing CW or CCW, detach the servo from the carburetor and keep the arm clear through its full travel. Choose the warning language, select <strong>OK</strong> and press twice within one second.</p>
+      <a href="installation.html">Read the installation guide</a>
+    </section>
+  </main>
 
-  <nav>
-    <a href="../index.html">Français</a> |
-    <strong>English</strong>
-  </nav>
-</header>
-
-<main>
-
-<section>
-  <h2>Key Features</h2>
-  <ul>
-    <li>High precision control of the servo angle (kicker speed)</li>
-    <li>Servo direction control (Clockwise or Counter-Clockwise)</li>
-    <li>If the application is restarted, it resumes from the last position</li>
-    <li>Stores the configured Max Angle in memory</li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>Application (Android/App)</h2>
-
-  <h3>Control Buttons</h3>
-  <ul>
-    <li>Increase angle by 0.5 degree</li>
-    <li>Increase angle by 5 degrees</li>
-    <li>Decrease angle by 0.5 degree</li>
-    <li>Decrease angle by 5 degrees</li>
-    <li><strong>IDLE</strong> – Return to idle speed</li>
-    <li><strong>MAX SPEED</strong> – Full throttle (must be held)</li>
-  </ul>
-
-  <h3>GoByte Button</h3>
-  <ul>
-    <li>Provides a temporary speed increase or decrease for 10 seconds</li>
-    <li>Configurable cycles:
-      <ul>
-        <li>Every 2 minutes</li>
-        <li>Every 4 minutes</li>
-        <li>Every 6 minutes</li>
-        <li>Stronger speed increase or decrease every 4 minutes</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h3>SETUP Button</h3>
-  <ul>
-    <li>Set the servo rotation direction (performed once during installation)</li>
-    <li>Set the desired Max Angle (adjustable between 30 and 100 degrees)</li>
-  </ul>
-</section>
-
-<hr>
-
-<section>
-  <h2>KSC Control Box</h2>
-  <ul>
-    <li>Enclosed unit with display and rotary push encoder (water-resistant, splash-proof)</li>
-  </ul>
-
-  <h3>At Startup, the Display Shows:</h3>
-  <ul>
-    <li>Serial number</li>
-    <li>Bluetooth MAC address</li>
-    <li>Firmware version</li>
-  </ul>
-
-  <h3>During Operation, the Display Shows:</h3>
-  <ul>
-    <li>Servo angle (same value as shown in the application)</li>
-    <li>Selected GoByte mode (when active)
-      <ul>
-        <li>Remaining seconds before the next speed pulse</li>
-      </ul>
-    </li>
-  </ul>
-
-  <h3>Encoder Button Functions:</h3>
-  <ul>
-    <li>Rotate the knob to adjust the servo angle (automatically updates the angle in the application)</li>
-    <li>Press the knob to return to idle speed</li>
-  </ul>
-</section>
-
-  <hr>
-
-<section>
-  <p>
-    <a href="index.html" style="text-decoration:none; font-weight:bold;">⬅ Back to Home</a>
-  </p>
-</section>
-
-</main>
-
-<footer>
-  <hr>
-  <p>
-    © Kicker Speed Control – All rights reserved
-  </p>
-</footer>
-
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© Kicker Speed Control · Designed and assembled in Canada</p>
+      <p><a href="mailto:martsgadgets@gmail.com">martsgadgets@gmail.com</a></p>
+    </div>
+  </footer>
 </body>
 </html>
