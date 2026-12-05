@@ -6,6 +6,8 @@
   <title>Utilisation du KSC V35</title>
   <meta name="description" content="Commandes du KSC V35, démarrage, GoByte, MAX RPM, réglages du servo et application Android.">
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/encodeur.css">
+  <script src="../assets/encodeur.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -30,6 +32,7 @@
     <header class="page-title">
       <h1>Utiliser le KSC</h1>
       <p class="lead">Les commandes du boîtier TFT et de l’application Android pour le micrologiciel V35.</p>
+      <a href="#commandes">Voir les pictogrammes et l’animation MAX RPM</a>
     </header>
     <section>
       <h2>Au démarrage</h2>
@@ -49,17 +52,50 @@
         </figure>
       </div>
     </section>
-    <section>
-      <h2>Commandes du boîtier</h2>
-      <dl class="controls">
-        <dt>Tourner</dt><dd>À droite pour augmenter, à gauche pour diminuer. Le pas est de 0,5°. Le premier cran après un changement de sens commande 1° pour compenser le jeu.</dd>
-        <dt>Clic court</dt><dd>Ramène le servo à la position de ralenti. Quitte GoByte lorsque ce mode est actif.</dd>
-        <dt>Maintenir 1 s</dt><dd>Ouvre GoByte. Tournez pour choisir un préréglage et cliquez pour le lancer.</dd>
-        <dt>MAX RPM</dt><dd>Tournez d’au moins trois crans dans le même sens en une demi-seconde, puis maintenez le bouton dans la demi-seconde qui suit. Au relâchement, le servo revient à l’angle qu’il avait avant les crans rapides.</dd>
-        <dt>Maintenir 20 s</dt><dd>Ouvre les réglages de l’angle maximal et du sens du servo. Maintenez l’appui si GoByte s’affiche en cours de route.</dd>
+    <section id="commandes" aria-labelledby="commandes-titre">
+      <h2 id="commandes-titre">Commandes du boîtier</h2>
+      <dl class="controls encoder-gestures">
+        <dt>
+          <span class="gesture-icons" aria-hidden="true"><span class="gesture-icon">↻<sub>+</sub></span><span class="gesture-icon">↺<sub>−</sub></span></span>
+          <span>Tourner</span>
+        </dt>
+        <dd>Tournez dans le sens horaire pour augmenter l’angle et dans le sens antihoraire pour le diminuer. Le pas est de 0,5°. Le premier cran après un changement de sens commande 1° pour compenser le jeu.</dd>
+        <dt><span class="gesture-icon" aria-hidden="true">↓</span><span>Clic court</span></dt>
+        <dd>Ramène le servo à la position de ralenti. Quitte GoByte lorsque ce mode est actif.</dd>
+        <dt><span class="gesture-icon" aria-hidden="true">↓<sub>◷</sub></span><span>Maintenir 1 s</span></dt>
+        <dd>Ouvre GoByte. Tournez pour choisir un préréglage et cliquez pour le lancer.</dd>
+        <dt><span class="gesture-icon" aria-hidden="true">↓<sub>◷</sub></span><span>Maintenir 20 s</span></dt>
+        <dd>Ouvre les réglages de l’angle maximal et du sens du servo. Maintenez l’appui si GoByte s’affiche en cours de route.</dd>
       </dl>
+      <div class="max-rpm-demo" id="max-rpm">
+        <h3>MAX RPM avec l’encodeur</h3>
+        <div class="max-rpm-grid">
+          <div>
+            <div class="max-rpm-stage">
+              <img src="../assets/image/boitier-ksc-ecran-allume.png" width="529" height="328" alt="Boîtier KSC avec la molette à droite de l’écran">
+              <canvas width="160" height="128" aria-hidden="true" hidden></canvas>
+              <svg class="max-rpm-cues" viewBox="0 0 529 328" aria-hidden="true">
+                <g class="cue-turn"><path d="M341 57 A48 48 0 1 1 336 114 M337 128 L336 114 L350 119"/></g>
+                <g class="cue-hold"><circle cx="377" cy="92" r="37"/><path d="M377 23 V53 M365 41 L377 53 L389 41"/></g>
+                <g class="cue-release"><path d="M377 53 V23 M365 35 L377 23 L389 35"/></g>
+              </svg>
+            </div>
+            <div class="max-rpm-playback">
+              <button class="button" type="button" data-playback data-pause="Mettre en pause" data-resume="Reprendre" data-replay="Rejouer" hidden>Voir l’animation</button>
+              <small data-slow-motion hidden>Démonstration au ralenti</small>
+            </div>
+          </div>
+          <ol class="max-rpm-steps" role="list">
+            <li data-step="turn"><span class="max-rpm-step-number" aria-hidden="true">1</span><div><strong>Tournez rapidement</strong><p>Enchaînez les crans dans le même sens.</p></div></li>
+            <li data-step="hold"><span class="max-rpm-step-number" aria-hidden="true">2</span><div><strong>Appuyez aussitôt et maintenez</strong><p>Le servo monte vers l’angle maximal tant que le bouton est enfoncé.</p></div></li>
+            <li data-step="release"><span class="max-rpm-step-number" aria-hidden="true">3</span><div><strong>Relâchez</strong><p>Le servo revient à l’angle qu’il avait avant les crans rapides.</p></div></li>
+          </ol>
+        </div>
+        <img data-lcd-snapshot src="../assets/image/lcd-v35-normal.png" alt="" hidden>
+        <img data-lcd-glyphs src="../assets/image/lcd-v35-chiffres.png" alt="" hidden>
+      </div>
       <p class="notice">Le LCD affiche l’angle de consigne en degrés. Le régime réel du moteur dépend de l’installation et des conditions de navigation.</p>
-      <a href="controller-manual.html">Consulter le manuel du contrôleur KSC</a>
+      <a href="https://f1cs2000.github.io/kicker-Speed-Control/fr/controller-manual.html">Consulter le manuel du contrôleur KSC</a>
     </section>
     <section>
       <h2>GoByte et application Android</h2>

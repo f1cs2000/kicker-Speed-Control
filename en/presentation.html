@@ -6,6 +6,8 @@
   <title>Using the KSC V35</title>
   <meta name="description" content="KSC V35 controls, startup, GoByte, MAX RPM, servo settings and Android app.">
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/encodeur.css">
+  <script src="../assets/encodeur.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -30,6 +32,7 @@
     <header class="page-title">
       <h1>Using the KSC</h1>
       <p class="lead">TFT control-box and Android app controls for V35 firmware.</p>
+      <a href="#commandes">See the gesture icons and MAX RPM animation</a>
     </header>
     <section>
       <h2>At startup</h2>
@@ -49,17 +52,50 @@
         </figure>
       </div>
     </section>
-    <section>
-      <h2>Control-box gestures</h2>
-      <dl class="controls">
-        <dt>Turn</dt><dd>Clockwise increases the angle and counterclockwise decreases it. The normal step is 0.5°. The first step after reversing direction is 1° to take up gear play.</dd>
-        <dt>Short press</dt><dd>Returns the servo to idle. Exits GoByte while that mode is active.</dd>
-        <dt>Hold for 1 s</dt><dd>Opens GoByte. Turn to choose a preset and press the knob to start it.</dd>
-        <dt>MAX RPM</dt><dd>Turn at least three clicks in one direction within half a second, then press and hold within the next half-second. Releasing returns the servo to the angle it held before the quick clicks.</dd>
-        <dt>Hold for 20 s</dt><dd>Opens the maximum-angle and servo-direction settings. Keep holding if GoByte appears along the way.</dd>
+    <section id="commandes" aria-labelledby="commandes-titre">
+      <h2 id="commandes-titre">Control-box gestures</h2>
+      <dl class="controls encoder-gestures">
+        <dt>
+          <span class="gesture-icons" aria-hidden="true"><span class="gesture-icon">↻<sub>+</sub></span><span class="gesture-icon">↺<sub>−</sub></span></span>
+          <span>Turn</span>
+        </dt>
+        <dd>Turn clockwise to increase the angle or counterclockwise to decrease it. The normal step is 0.5°. The first step after reversing direction is 1° to take up gear play.</dd>
+        <dt><span class="gesture-icon" aria-hidden="true">↓</span><span>Short press</span></dt>
+        <dd>Returns the servo to idle. Exits GoByte while that mode is active.</dd>
+        <dt><span class="gesture-icon" aria-hidden="true">↓<sub>◷</sub></span><span>Hold for 1 s</span></dt>
+        <dd>Opens GoByte. Turn to choose a preset and press the knob to start it.</dd>
+        <dt><span class="gesture-icon" aria-hidden="true">↓<sub>◷</sub></span><span>Hold for 20 s</span></dt>
+        <dd>Opens the maximum-angle and servo-direction settings. Keep holding if GoByte appears along the way.</dd>
       </dl>
+      <div class="max-rpm-demo" id="max-rpm">
+        <h3>MAX RPM with the rotary knob</h3>
+        <div class="max-rpm-grid">
+          <div>
+            <div class="max-rpm-stage">
+              <img src="../assets/image/boitier-ksc-ecran-allume.png" width="529" height="328" alt="KSC control box with the rotary knob to the right of the display">
+              <canvas width="160" height="128" aria-hidden="true" hidden></canvas>
+              <svg class="max-rpm-cues" viewBox="0 0 529 328" aria-hidden="true">
+                <g class="cue-turn"><path d="M341 57 A48 48 0 1 1 336 114 M337 128 L336 114 L350 119"/></g>
+                <g class="cue-hold"><circle cx="377" cy="92" r="37"/><path d="M377 23 V53 M365 41 L377 53 L389 41"/></g>
+                <g class="cue-release"><path d="M377 53 V23 M365 35 L377 23 L389 35"/></g>
+              </svg>
+            </div>
+            <div class="max-rpm-playback">
+              <button class="button" type="button" data-playback data-pause="Pause" data-resume="Resume" data-replay="Replay" hidden>Play the animation</button>
+              <small data-slow-motion hidden>Slow-motion demonstration</small>
+            </div>
+          </div>
+          <ol class="max-rpm-steps" role="list">
+            <li data-step="turn"><span class="max-rpm-step-number" aria-hidden="true">1</span><div><strong>Turn quickly</strong><p>Turn through several clicks in the same direction.</p></div></li>
+            <li data-step="hold"><span class="max-rpm-step-number" aria-hidden="true">2</span><div><strong>Press right away and hold</strong><p>The servo moves toward its maximum angle while you hold the knob down.</p></div></li>
+            <li data-step="release"><span class="max-rpm-step-number" aria-hidden="true">3</span><div><strong>Release</strong><p>The servo returns to the angle it held before the quick clicks.</p></div></li>
+          </ol>
+        </div>
+        <img data-lcd-snapshot src="../assets/image/lcd-v35-normal.png" alt="" hidden>
+        <img data-lcd-glyphs src="../assets/image/lcd-v35-chiffres.png" alt="" hidden>
+      </div>
       <p class="notice">The LCD shows the commanded angle in degrees. Actual engine RPM depends on the installation and operating conditions.</p>
-      <a href="controller-manual.html">Read the KSC Controller Manual</a>
+      <a href="https://f1cs2000.github.io/kicker-Speed-Control/en/controller-manual.html">Read the KSC Controller Manual</a>
     </section>
     <section>
       <h2>GoByte and the Android app</h2>
