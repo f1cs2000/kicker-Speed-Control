@@ -51,9 +51,9 @@ h3 { font-size: 1.17rem; }
 .button:hover { filter: brightness(1.09); }
 .hero .button { color: var(--navy-deep); background: var(--aqua); }
 .hero .button-secondary { color: var(--white); background: transparent; border-color: #7794a4; }
-.lcd { margin: 0; padding: 0.85rem; border: 1px solid #477184; border-radius: var(--radius); background: var(--navy-deep); }
-.lcd img { width: 100%; background: #000; aspect-ratio: 5 / 4; }
-.lcd figcaption { margin: 0.68rem 0.2rem 0.16rem; color: #d5e8ee; font-size: 0.86rem; }
+.hero-photo { margin: 0; padding: 0.85rem; border: 1px solid #477184; border-radius: var(--radius); background: var(--navy-deep); }
+.hero-photo img { width: 100%; border-radius: 0.65rem; }
+.hero-photo figcaption { margin: 0.68rem 0.2rem 0.16rem; color: #d5e8ee; font-size: 0.86rem; }
 
 .section { padding-block: clamp(2.2rem, 5vw, 4rem); }
 .section + .section { border-top: 1px solid var(--line); }
@@ -106,7 +106,7 @@ h3 { font-size: 1.17rem; }
   .site-nav a { padding-inline: 0.47rem; }
   .site-nav .language { margin-inline-start: 0; }
   .hero-inner, .split { grid-template-columns: minmax(0, 1fr); }
-  .hero .lcd { width: min(100%, 27rem); }
+  .hero-photo { width: min(100%, 27rem); }
   .feature-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 34rem) {
